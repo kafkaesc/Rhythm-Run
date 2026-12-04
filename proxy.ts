@@ -13,8 +13,15 @@ export function proxy(request: NextRequest) {
 
 	// Redirect URLs to lowercase, i.e., /Path and /PATH go to /path not 404
 	const lowered = path.toLowerCase();
-	if (path !== lowered)
-		return NextResponse.redirect(new URL(lowered, request.url), 308);
+	if (path !== lowered) {
+		// Clone so the query string survives the redirect. Building a fresh URL
+		// from the bare pathname would drop it, e.g., /Profile?code=rbg would
+		// lose the code param that an OAuth callback needs. We preserve the
+		// capitalization of the query values.
+		const url = request.nextUrl.clone();
+		url.pathname = lowered;
+		return NextResponse.redirect(url, 308);
+	}
 }
 
 // Match every path EXCEPT for the paths starting with

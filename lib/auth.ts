@@ -83,7 +83,7 @@ export const authOptions: NextAuthOptions = {
 			// Token expired — refresh it
 			return refreshSpotifyToken(token);
 		},
-		async session({ session, token }) {
+		session({ session, token }) {
 			session.spotifyAccessToken = token.spotifyAccessToken;
 			return session;
 		},

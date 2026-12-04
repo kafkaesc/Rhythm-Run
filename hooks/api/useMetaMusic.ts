@@ -87,8 +87,9 @@ export function useMetaMusicArtistTempo(
 		dispatch({ type: 'fetch' });
 		const controller = new AbortController();
 
-		// Start streaming, sending each MBID as a separate param plus tempo and epsilon
-		streamArtistTracks(
+		// Start streaming, sending each MBID as a separate param plus tempo and epsilon.
+		// Fire-and-forget: streamArtistTracks handles its own errors and never rejects
+		void streamArtistTracks(
 			mbidList,
 			String(tempo ?? FALLBACK_TEMPO),
 			String(epsilon ?? FALLBACK_EPSILON),
