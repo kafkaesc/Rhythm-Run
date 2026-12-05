@@ -19,7 +19,7 @@ function SpotifyDebug({ session }: Readonly<{ session: Session | null }>) {
 	const { artists: allTimeFavorites } = useSpotifyTopArtistsApi(20);
 	const { artists: recentFavorites } = useSpotifyTopArtistsApi(10, true);
 
-	if (!session || !session.spotifyAccessToken) return null;
+	if (!session?.spotifyAccessToken) return null;
 
 	return (
 		<>
